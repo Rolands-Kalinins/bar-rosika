@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Бар у Росика</title>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #000;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; width: 100vw;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .viewport-wrapper {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            max-width: 600px; /* ОГРАНИЧЕНИЕ: не дает стать книгой на ПК */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #book {
+            opacity: 0;
+            transition: opacity 0.5s;
+            width: 100%;
+            height: 100%;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-img {
+            width: 100%;
+            height: 100%;
+            /* contain гарантирует, что даже 4096px впишется целиком */
+            object-fit: contain; 
+            display: block;
+        }
+
+        .page-content {
+            position: absolute;
+            bottom: 5%; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9) 70%);
+            color: white;
+            padding: 40px 20px 20px;
+            pointer-events: none;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .drink-name { color: #ffcc00; margin: 0; font-size: 1.8rem; font-weight: bold; }
+        .ingredients { margin: 10px 0 0 0; font-size: 1.1rem; line-height: 1.4; color: #eee; white-space: pre-line;}
+    </style>
+</head>
+<body>
+
+    <div class="viewport-wrapper">
+        <div id="book">
+            <div class="page"><img src="images/main.png" class="page-img"></div>
+            <div class="page"><img src="images/cuba_libre.jpg" class="page-img"> </div>
+            <div class="page"><img src="images/grapefruit_passion_gin.jpg" class="page-img"></div>
+            <div class="page"><img src="images/melon_passion_highball.png" class="page-img"></div>
+            <div class="page"><img src="images/pineapple_mint_fizz.png" class="page-img"></div>
+            <div class="page"><img src="images/raspberry_passion_spark.png" class="page-img"></div>
+            <div class="page"><img src="images/strawberry_triple_boom.jpg" class="page-img"></div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const bookElement = document.getElementById('book');
+            
+            // Берем размеры обертки (которая ограничена 600px на ПК)
+            const wrapper = document.querySelector('.viewport-wrapper');
+            const w = wrapper.clientWidth;
+            const h = wrapper.clientHeight;
+
+            const pageFlip = new St.PageFlip(bookElement, {
+                width: w,
+                height: h,
+                size: "stretch", // Растягиваем/сжимаем картинки под экран
+                minWidth: w,
+                maxWidth: w,
+                minHeight: h,
+                maxHeight: h,
+                mode: "portrait",
+                displayMode: "single",
+                clickEventForward: false,
+                usePortrait: true,
+                showCover: false,
+                drawShadow: false,
+                flippingTime: 500
+            });
+
+            pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+            bookElement.style.opacity = "1";
+
+            window.addEventListener('resize', () => { location.reload(); });
+        };
+    </script>
+</body>
+</html>
